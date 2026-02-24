@@ -39,11 +39,11 @@ class SimpleFormatter(logging.Formatter):
         timestamp = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
         return f"[{timestamp}] {record.levelname:8s} | {record.name:20s} | {record.getMessage()}"
 
-def setup_logging():
-    logger = logging.getLogger(__name__)
-    logger.setLevel(logging.DEBUG if debug else logging.INFO)
+def setup_logging(debug: bool = False) -> None:
+    root_logger = logging.getLogger("job_prep_assistant")
+    root_logger.setLevel(logging.DEBUG if debug else logging.INFO)
 
-    logger.handlers.clear()
+    root_logger.handlers.clear()
 
     handler = logging.StreamHandler(sys.stdout)
     handler.setLevel(logging.DEBUG if debug else logging.INFO)
@@ -54,9 +54,7 @@ def setup_logging():
         formatter = StructuredFormatter()
 
     handler.setFormatter(formatter)
-    logger.addHandler(handler)
-
-    return logger
+    root_logger.addHandler(handler)
 
 def get_logger(name: str) -> logging.Logger:
 

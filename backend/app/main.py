@@ -33,9 +33,6 @@ async def lifespan(app: FastAPI):
 
     yield
 
-    if not verify_database_connection():
-        logger.warning("Database unavailable - some features will not work")
-
     # --- Shutdown ---
     logger.info("Shutting down %s", settings.APP_NAME)
 
@@ -105,13 +102,9 @@ def create_app() -> FastAPI:
             "version": settings.APP_VERSION,
         }
 
-    # --- Register Routers (uncomment as we build them) ---
-    # from app.routers import auth, prep_plans, questions, practice, progress
-    # app.include_router(auth.router, prefix="/api/v1/auth", tags=["auth"])
-    # app.include_router(prep_plans.router, prefix="/api/v1/plans", tags=["prep-plans"])
-    # app.include_router(questions.router, prefix="/api/v1/questions", tags=["questions"])
-    # app.include_router(practice.router, prefix="/api/v1/practice", tags=["practice"])
-    # app.include_router(progress.router, prefix="/api/v1/progress", tags=["progress"])
+    # --- Register Routers ---
+    from app.routers import auth
+    app.include_router(auth.router, prefix="/api/v1/auth", tags=["auth"])
 
     return app
 
